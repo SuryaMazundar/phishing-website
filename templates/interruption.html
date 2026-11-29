@@ -1,0 +1,60 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account Security Notice</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell">
+
+    <div class="brand">
+      <span class="mark">T</span>
+      <span>ACCOUNT SECURITY NOTICE</span>
+    </div>
+
+    <section class="panel">
+
+      <div class="eyebrow">UNEXPECTED INTERRUPTION</div>
+
+      <h1>Wait! Something isn't right.</h1>
+
+      <div class="notice">
+        <strong>Security awareness checkpoint</strong>
+        <span>
+          You have reached an unexpected interruption in this classroom
+          phishing simulation.
+        </span>
+      </div>
+
+      <p class="intro">
+        Imagine receiving an unexpected account verification request
+        followed by an interruption like this. Would you trust the original
+        message, or would you stop and investigate?
+      </p>
+
+      <h2>Before continuing, consider:</h2>
+
+      <ul>
+        <li>Did you expect to receive an account verification request?</li>
+        <li>Did you verify the website address before interacting with it?</li>
+        <li>Would you normally enter your password after following an email link?</li>
+      </ul>
+
+      <form method="post" action="{{ url_for('acknowledge') }}">
+        <button type="submit">Acknowledge and Continue</button>
+      </form>
+
+      <p class="fine">
+        No credentials were collected.
+      </p>
+
+    </section>
+
+    <footer>Not affiliated with or operated by UTK</footer>
+
+  </main>
+</body>
+</html>

@@ -2,13 +2,16 @@ from flask import Flask, render_template, redirect, url_for
 
 app = Flask(__name__)
 
-
 @app.get("/")
 def landing():
     return render_template("index.html")
 
-@app.post("/simulate")
-def simulate():
+@app.get("/interruption")
+def interruption():
+    return render_template("interruption.html")
+
+@app.post("/acknowledge")
+def acknowledge():
     return redirect(url_for("result"))
 
 @app.get("/result")
