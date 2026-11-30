@@ -1,0 +1,41 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Verification Simulation</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <meta http-equiv="refresh" content="3;url={{ url_for('result') }}">
+</head>
+
+<body>
+    <main class="shell">
+
+        <div class="brand">
+            <span class="mark">T</span>
+            <span>ACCOUNT VERIFICATION</span>
+        </div>
+
+        <section class="panel verification-panel">
+
+            <div class="spinner"></div>
+
+            <h1>Processing verification...</h1>
+
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        setTimeout(function () {
+            window.location.replace("{{ url_for('result') }}");
+        }, 3000);
+    </script>
+</body>
+</html>

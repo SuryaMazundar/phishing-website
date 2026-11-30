@@ -17,44 +17,59 @@
 
     <section class="panel">
 
-      <div class="eyebrow">UNEXPECTED INTERRUPTION</div>
+        <div class="eyebrow">UNEXPECTED INTERRUPTION</div>
 
       <h1>Wait! Something isn't right.</h1>
 
       <div class="notice">
-        <strong>Security awareness checkpoint</strong>
-        <span>
-          You have reached an unexpected interruption in this classroom
-          phishing simulation.
-        </span>
+          <strong>Security awareness</strong>
       </div>
 
       <p class="intro">
-        Imagine receiving an unexpected account verification request
-        followed by an interruption like this. Would you trust the original
-        message, or would you stop and investigate?
+          The message below is an urgent account-verification:
       </p>
 
-      <h2>Before continuing, consider:</h2>
+        <div class="notice">
+          <strong>From:</strong>
+          <span>UTK OIT Service Desk</span>
+          <strong>To:</strong>
+          <span>{% if netid %}{{ netid }}@vols.utk.edu{% else %}[Student NetID]@vols.utk.edu{% endif %}</span>
+          <strong>Subject:</strong>
+          <span>Action Required: Verify Your NetID Account</span>
+
+          <p>Dear {% if netid %}{{ netid }}{% else %}[Student Name]{% endif %},</p>
+
+          <p>
+            As part of a routine security review of UTK student accounts, our
+            records indicate your NetID requires verification within 48 hours
+            to remain active. This step is required to prevent interruption to
+            your email, Canvas, and MyUTK access ahead of the end-of-semester
+            billing and registration cycle.
+          </p>
+
+          <p>
+            <a class="button-link" href="{{ url_for('verification') }}">
+                Verify My NetID Account
+            </a>
+          </p>
+
+          <p>
+            If verification is not completed by the deadline, your account may
+            be temporarily restricted pending manual review by the Registrar's
+            Office. Thank you for helping us keep UTK accounts secure.
+          </p>
+
+          <p>UTK OIT Service Desk</p>
+        </div>
+
+      <!-- <h2>Before continuing, consider:</h2>
 
       <ul>
         <li>Did you expect to receive an account verification request?</li>
         <li>Did you verify the website address before interacting with it?</li>
         <li>Would you normally enter your password after following an email link?</li>
-      </ul>
-
-      <form method="post" action="{{ url_for('acknowledge') }}">
-        <button type="submit">Acknowledge and Continue</button>
-      </form>
-
-      <p class="fine">
-        No credentials were collected.
-      </p>
-
+      </ul> -->
     </section>
-
-    <footer>Not affiliated with or operated by UTK</footer>
-
   </main>
 </body>
 </html>

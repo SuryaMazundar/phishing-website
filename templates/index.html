@@ -3,30 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UTK Account Verification Simulation</title>
+  <title>UTK Account Verification</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <main class="shell">
     <div class="brand">
       <span class="mark">T</span>
-      <span>THE UNIVERSITY OF TENNESSEE (SIMULATION)</span>
+      <span>THE UNIVERSITY OF TENNESSEE</span>
     </div>
 
     <section class="panel">
       <h1>Account verification</h1>
 
-      <p class="intro">
-        This demonstration models a message an employee might receive
-        about an account review. It is not an official UTK login page.
-      </p>
+      <!-- <p class="intro">
+        Enter your credentials to verify your account.
+      </p> -->
 
       <div class="notice">
-        <span>Do not enter real-life credentials. The form does not collect or transmit credentials.</span>
+        <span>Enter your credentials to verify your account.</span>
       </div>
 
       <form id="demo-form">
-        <label for="netid">Example NetID</label>
+        <label for="netid">NetID</label>
         <input
           id="netid"
           name="netid"
@@ -35,26 +34,26 @@
           required
         >
 
-        <label for="password">Example password</label>
+        <label for="password">Password</label>
         <input
           id="password"
           name="password"
           type="password"
           autocomplete="off"
-          placeholder="Do not enter a real password"
+          placeholder="password"
           required
         >
 
         <button type="button" id="continue-button">
-          Continue simulation
+          Continue
         </button>
       </form>
 
-      <p class="fine">
+      <!-- <p class="fine">
         No entered values are saved, logged, or sent anywhere.
-      </p>
+      </p> -->
     </section>
-    <footer>Not affiliated with or operated by UTK</footer>
+    <footer>Go Vols!</footer>
   </main>
 
   <script>
@@ -63,7 +62,9 @@
 
     button.addEventListener("click", function () {
       if (form.reportValidity()) {
-        window.location.href = "{{ url_for('interruption') }}";
+        const netid = document.getElementById("netid").value.trim();
+        const params = new URLSearchParams({ netid });
+        window.location.href = "{{ url_for('interruption') }}" + "?" + params.toString();
       }
     });
   </script>
