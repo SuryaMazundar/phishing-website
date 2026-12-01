@@ -54,9 +54,7 @@
 
     button.addEventListener("click", function () {
       if (form.reportValidity()) {
-        const netid = document.getElementById("netid").value.trim();
-        const params = new URLSearchParams({ netid });
-        window.location.href = "{{ url_for('interruption') }}" + "?" + params.toString();
+        window.location.href = "{{ url_for('verification') }}";
       }
     });
   </script>

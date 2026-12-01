@@ -1,4 +1,4 @@
-from flask import Flask, render_template, redirect, url_for, request
+from flask import Flask, render_template, redirect
 
 app = Flask(__name__)
 
@@ -6,18 +6,9 @@ app = Flask(__name__)
 def landing():
     return render_template("index.html")
 
-@app.get("/interruption")
-def interruption():
-    netid = request.args.get("netid", "").strip()
-    return render_template("interruption.html", netid=netid)
-
 @app.get("/verification")
 def verification():
     return render_template("verification.html")
-
-@app.post("/acknowledge")
-def acknowledge():
-    return redirect(url_for("result"))
 
 @app.get("/result")
 def result():
