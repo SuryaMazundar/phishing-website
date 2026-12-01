@@ -1,5 +1,5 @@
 
-# phishing-website (Please note that this is simply a simulation website for a class project)
+# phishing-website (please note this is simply a simulation website)
 
 ## 1. Create a Virtual Environment
 
